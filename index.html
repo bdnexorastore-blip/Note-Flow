@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Note Flow</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e1e24">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Home Page View -->
+    <div id="homeView" class="page-view">
+        <header>
+            <div class="logo">
+                <img src="/Note Flow logo.png" alt="Note Flow Logo" id="header-logo">
+                <h1>Note Flow</h1>
+            </div>
+            <div class="header-actions" style="display: flex; gap: 0.5rem;">
+                <button id="templateBtn" class="icon-btn" aria-label="Templates" title="Use a Template">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                </button>
+                <button id="viewToggle" class="icon-btn" aria-label="Toggle View" title="Toggle Grid/List">
+                    <svg class="view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div id="notesContainer" class="notes-grid">
+                <!-- Notes will be generated here -->
+            </div>
+            <div id="emptyState" class="empty-state hidden">
+                <img src="/Note Flow logo.png" alt="Note Flow Logo" class="empty-logo">
+                <p>Your notes will flow here.</p>
+            </div>
+        </main>
+
+        <button id="addNoteBtn" class="fab" aria-label="Add Note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+
+        <!-- Template Selection Modal -->
+        <div id="templateModal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Select Template</h2>
+                    <div class="lang-toggle">
+                        <span class="lang-option active" data-lang="bn">বাংলা</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </div>
+                    <button id="closeTemplateModal" class="icon-btn close-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div class="template-list">
+                    <button class="template-card" data-template="shop">
+                        <div class="template-icon">🏪</div>
+                        <h3 class="bn-text">দোকানের হিসাব</h3>
+                        <h3 class="en-text hidden">Shop Ledger</h3>
+                    </button>
+                    <button class="template-card" data-template="expense">
+                        <div class="template-icon">💰</div>
+                        <h3 class="bn-text">খরচের হিসাব</h3>
+                        <h3 class="en-text hidden">Expense Tracker</h3>
+                    </button>
+                    <button class="template-card" data-template="todo">
+                        <div class="template-icon">✅</div>
+                        <h3 class="bn-text">কাজের তালিকা</h3>
+                        <h3 class="en-text hidden">Task List</h3>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editor Page View -->
+    <div id="editorView" class="page-view hidden">
+        <header class="editor-header" id="editorHeader">
+            <button id="backBtn" class="icon-btn" aria-label="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <div class="actions">
+                <span id="saveStatus" class="save-status">Saved</span>
+                <button id="pinNoteBtn" class="icon-btn hidden" aria-label="Pin Note" title="Pin Note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </button>
+                <button id="deleteNoteBtn" class="icon-btn danger hidden" aria-label="Delete Note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="editor-content" id="editorContent">
+            <input type="text" id="noteTitle" placeholder="Title">
+            <!-- Changed from textarea to contenteditable div for Rich Text -->
+            <div id="noteBody" contenteditable="true" data-placeholder="Start typing..."></div>
+        </div>
+
+        <div class="editor-footer">
+            <!-- Format Toolbar -->
+            <div id="formatToolbar" class="format-toolbar-static">
+                <button class="format-btn" data-command="bold" title="Bold"><b>B</b></button>
+                <button class="format-btn" data-command="italic" title="Italic"><i>I</i></button>
+                <button class="format-btn" data-command="underline" title="Underline"><u>U</u></button>
+                <button class="format-btn" data-command="strikeThrough" title="Strikethrough"><s>S</s></button>
+                <div class="toolbar-divider"></div>
+                <button class="format-btn" data-command="fontSizeUp" title="Increase Size">A+</button>
+                <button class="format-btn" data-command="fontSizeDown" title="Decrease Size">A-</button>
+                <div class="toolbar-divider"></div>
+                <button class="format-btn" data-command="checkbox" title="To-Do Checkbox">☑</button>
+                <button class="format-btn" data-command="formatBlock" data-value="BLOCKQUOTE" title="Quote">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 17h3l2-4V7h-6v6h3M6 17h3l2-4V7H5v6h3"/></svg>
+                </button>
+                <button class="format-btn" data-command="mono" title="Mono">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </button>
+                <button class="format-btn" data-command="spoiler" title="Spoiler">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+                <div class="toolbar-divider"></div>
+                <button class="format-btn" data-command="insertDate" title="Date">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+            </div>
+
+            <div class="color-picker" id="colorPicker">
+                <button class="color-btn active" data-color="#2d2d3a" style="background: #2d2d3a;"></button>
+                <button class="color-btn" data-color="#4a3b5c" style="background: #4a3b5c;"></button>
+                <button class="color-btn" data-color="#2d4a3e" style="background: #2d4a3e;"></button>
+                <button class="color-btn" data-color="#5c3b3b" style="background: #5c3b3b;"></button>
+                <button class="color-btn" data-color="#5c503b" style="background: #5c503b;"></button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">App is ready for offline use</div>
+
+    <script type="module" src="/js/app.js"></script>
+</body>
+</html>

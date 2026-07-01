@@ -1,0 +1,18 @@
+{
+  "name": "Note Flow",
+  "short_name": "Note Flow",
+  "description": "A premium offline notepad web application.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12121a",
+  "theme_color": "#1e1e24",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/Note Flow logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
