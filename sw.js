@@ -1,5 +1,5 @@
 // Auto-Update Version System
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.0.1';
 const CACHE_NAME = `noteflow-${CACHE_VERSION}`;
 
 const ASSETS_TO_CACHE = [
@@ -7,7 +7,7 @@ const ASSETS_TO_CACHE = [
     '/index.html',
     '/css/style.css',
     '/js/app.js',
-    '/Note Flow logo.png',
+    '/logo.png',
     '/manifest.json'
 ];
 
